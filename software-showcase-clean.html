@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Software Showcase</title>
+
+  <style>
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+
+    /* =========================================================
+       DEMO WEBSITE
+       ---------------------------------------------------------
+       Remove this section when adding to your real website.
+    ========================================================= */
+
+    .demo-page {
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 30px;
+
+      text-align: center;
+    }
+
+    .demo-page h1 {
+      font-size: clamp(35px, 6vw, 70px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .demo-page p {
+      margin-top: 12px;
+      color: #64748b;
+      font-size: 17px;
+    }
+
+
+    /* =========================================================
+       OVERLAY
+    ========================================================= */
+
+    .software-overlay {
+      position: fixed;
+
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+
+      background:
+        rgba(15, 23, 42, 0.62);
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+
+      z-index: 999999;
+
+      opacity: 0;
+      visibility: hidden;
+
+      transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+    }
+
+    .software-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+
+    /* =========================================================
+       MODAL
+    ========================================================= */
+
+    .software-modal {
+      position: relative;
+
+      width: min(980px, 100%);
+
+      max-height: calc(100vh - 40px);
+
+      overflow-y: auto;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,0.99),
+          rgba(248,250,252,0.98)
+        );
+
+      border:
+        1px solid
+        rgba(255,255,255,0.9);
+
+      border-radius: 30px;
+
+      padding: 44px;
+
+      box-shadow:
+        0 45px 120px rgba(15,23,42,0.30),
+        0 15px 40px rgba(15,23,42,0.12);
+
+      transform:
+        translateY(25px)
+        scale(0.96);
+
+      transition:
+        transform
+        0.45s
+        cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .software-overlay.active
+    .software-modal {
+
+      transform:
+        translateY(0)
+        scale(1);
+    }
+
+
+    /* =========================================================
+       CLOSE BUTTON
+    ========================================================= */
+
+    .software-close {
+
+      position: absolute;
+
+      top: 18px;
+      right: 18px;
+
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: none;
+
+      border-radius: 50%;
+
+      background: #f1f5f9;
+
+      color: #475569;
+
+      font-size: 25px;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.25s ease;
+    }
+
+    .software-close:hover {
+
+      background: #e2e8f0;
+
+      color: #0f172a;
+
+      transform: rotate(90deg);
+    }
+
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .software-header {
+
+      text-align: center;
+
+      padding:
+        4px
+        50px
+        32px;
+    }
+
+    .software-badge {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding:
+        7px
+        14px;
+
+      border-radius: 999px;
+
+      background: #eff6ff;
+
+      color: #2563eb;
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
+
+      margin-bottom: 16px;
+    }
+
+    .software-badge-dot {
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #2563eb;
+
+      box-shadow:
+        0 0 0 4px
+        rgba(37,99,235,0.12);
+    }
+
+    .software-title {
+
+      font-size:
+        clamp(27px, 4vw, 40px);
+
+      line-height: 1.12;
+
+      font-weight: 800;
+
+      letter-spacing: -0.045em;
+
+      color: #0f172a;
+
+      margin-bottom: 13px;
+    }
+
+    .software-description {
+
+      max-width: 650px;
+
+      margin: 0 auto;
+
+      color: #64748b;
+
+      font-size: 15px;
+
+      line-height: 1.7;
+    }
+
+
+    /* =========================================================
+       SOFTWARE GRID
+    ========================================================= */
+
+    .software-grid {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+      gap: 14px;
+    }
+
+
+    /* =========================================================
+       SOFTWARE CARD
+    ========================================================= */
+
+    .software-card {
+
+      position: relative;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      min-height: 155px;
+
+      padding: 20px 12px;
+
+      text-decoration: none;
+
+      color: inherit;
+
+      background:
+        rgba(255,255,255,0.82);
+
+      border:
+        1px solid
+        #e2e8f0;
+
+      border-radius: 20px;
+
+      overflow: hidden;
+
+      transition:
+        transform 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        background 0.28s ease;
+    }
+
+    .software-card::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 120px;
+      height: 120px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(37,99,235,0.045);
+
+      top: -55px;
+      right: -55px;
+
+      transition:
+        transform 0.4s ease;
+    }
+
+    .software-card:hover {
+
+      transform:
+        translateY(-7px);
+
+      border-color:
+        #cbd5e1;
+
+      background:
+        #ffffff;
+
+      box-shadow:
+        0 18px 40px
+        rgba(15,23,42,0.10);
+    }
+
+    .software-card:hover::before {
+
+      transform:
+        scale(1.5);
+    }
+
+
+    /* =========================================================
+       ICON CONTAINER
+    ========================================================= */
+
+    .software-icon {
+
+      position: relative;
+
+      z-index: 2;
+
+      width: 72px;
+      height: 72px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 13px;
+
+      padding: 10px;
+
+      border-radius: 18px;
+
+      background: #ffffff;
+
+      border:
+        1px solid
+        #e2e8f0;
+
+      box-shadow:
+        0 8px 22px
+        rgba(15,23,42,0.07);
+
+      transition:
+        transform 0.28s ease;
+    }
+
+    .software-card:hover
+    .software-icon {
+
+      transform:
+        scale(1.08);
+    }
+
+    .software-icon img {
+
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: contain;
+
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+
+    /* =========================================================
+       SOFTWARE NAME
+    ========================================================= */
+
+    .software-name {
+
+      position: relative;
+
+      z-index: 2;
+
+      color: #1e293b;
+
+      font-size: 14px;
+
+      font-weight: 750;
+
+      text-align: center;
+    }
+
+    .software-subtitle {
+
+      position: relative;
+
+      z-index: 2;
+
+      margin-top: 5px;
+
+      color: #94a3b8;
+
+      font-size: 10px;
+
+      text-align: center;
+    }
+
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    .software-footer {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      margin-top: 30px;
+
+      padding-top: 23px;
+
+      border-top:
+        1px solid
+        #e2e8f0;
+    }
+
+    .software-footer-text {
+
+      color: #94a3b8;
+
+      font-size: 12px;
+
+      text-align: center;
+    }
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 800px) {
+
+      .software-modal {
+
+        padding:
+          34px
+          22px
+          25px;
+
+        border-radius: 24px;
+      }
+
+      .software-grid {
+
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+
+        gap: 10px;
+      }
+
+      .software-card {
+
+        min-height: 130px;
+
+        padding:
+          14px
+          7px;
+      }
+
+      .software-icon {
+
+        width: 60px;
+        height: 60px;
+
+        border-radius: 16px;
+      }
+
+      .software-name {
+
+        font-size: 12px;
+      }
+
+      .software-subtitle {
+
+        font-size: 9px;
+      }
+    }
+
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 480px) {
+
+      .software-overlay {
+
+        padding: 9px;
+      }
+
+      .software-modal {
+
+        max-height:
+          calc(100vh - 18px);
+
+        padding:
+          26px
+          10px
+          18px;
+
+        border-radius: 21px;
+      }
+
+      .software-header {
+
+        padding:
+          5px
+          28px
+          20px;
+      }
+
+      .software-title {
+
+        font-size: 25px;
+      }
+
+      .software-description {
+
+        font-size: 12.5px;
+
+        line-height: 1.6;
+      }
+
+      .software-grid {
+
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+
+        gap: 7px;
+      }
+
+      .software-card {
+
+        min-height: 110px;
+
+        padding:
+          9px
+          3px;
+
+        border-radius: 15px;
+      }
+
+      .software-icon {
+
+        width: 49px;
+        height: 49px;
+
+        padding: 8px;
+
+        margin-bottom: 8px;
+
+        border-radius: 14px;
+      }
+
+      .software-name {
+
+        font-size: 10px;
+      }
+
+      .software-subtitle {
+
+        display: none;
+      }
+
+      .software-close {
+
+        width: 35px;
+        height: 35px;
+
+        top: 11px;
+        right: 11px;
+
+        font-size: 20px;
+      }
+
+      .software-footer {
+
+        margin-top: 19px;
+
+        padding-top: 17px;
+      }
+    }
+
+
+    /* =========================================================
+       REDUCED MOTION
+    ========================================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =======================================================
+       NORMAL WEBSITE CONTENT
+       -------------------------------------------------------
+       Delete this demo section when using on your website.
+  ======================================================== -->
+
+  <main class="demo-page">
+
+    <div>
+
+      <h1>
+        Form Design
+      </h1>
+
+      <p>
+        Your website content goes here.
+      </p>
+
+    </div>
+
+  </main>
+
+
+
+  <!-- =======================================================
+       SOFTWARE POPUP
+  ======================================================== -->
+
+  <div
+    id="softwareOverlay"
+    class="software-overlay"
+    aria-hidden="true"
+  >
+
+    <div
+      class="software-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="softwareTitle"
+    >
+
+
+      <!-- CLOSE -->
+
+      <button
+        id="softwareClose"
+        class="software-close"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+
+
+      <!-- HEADER -->
+
+      <header class="software-header">
+
+        <div class="software-badge">
+
+          <span
+            class="software-badge-dot"
+          ></span>
+
+          Professional Software
+
+        </div>
+
+
+        <h2
+          id="softwareTitle"
+          class="software-title"
+        >
+          Tools Behind Our Work
+        </h2>
+
+
+        <p class="software-description">
+          Explore the professional software and
+          digital tools we use across engineering,
+          architecture, visualization and design.
+        </p>
+
+      </header>
+
+
+
+      <!-- SOFTWARE -->
+
+      <div
+        id="softwareGrid"
+        class="software-grid"
+      ></div>
+
+
+
+      <!-- FOOTER -->
+
+      <footer class="software-footer">
+
+        <span class="software-footer-text">
+          Select a software to learn more
+        </span>
+
+      </footer>
+
+
+    </div>
+
+  </div>
+
+
+
+  <script>
+
+    /* =========================================================
+       SOFTWARE DATA
+       =========================================================
+       Accurate icons extracted from official software brand marks:
+       Saved locally in ./icons/ directory as crisp transparent PNGs.
+    ========================================================= */
+
+    const programs = [
+
+      /* -------------------------------------------------------
+         AUTODESK & CAD / BIM
+      ------------------------------------------------------- */
+
+      {
+        name: "AutoCAD",
+        subtitle: "CAD & Drafting",
+        icon: "icons/autocad.png",
+        link: "https://www.autodesk.com/products/autocad/"
+      },
+
+      {
+        name: "Revit",
+        subtitle: "BIM & Architecture",
+        icon: "icons/revit.png",
+        link: "https://www.autodesk.com/products/revit/"
+      },
+
+      {
+        name: "3ds Max",
+        subtitle: "3D Visualization",
+        icon: "icons/3dsmax.png",
+        link: "https://www.autodesk.com/products/3ds-max/"
+      },
+
+
+      /* -------------------------------------------------------
+         3D MODELING & ANIMATION
+      ------------------------------------------------------- */
+
+      {
+        name: "SketchUp",
+        subtitle: "3D Modeling",
+        icon: "icons/sketchup.png",
+        link: "https://www.sketchup.com/"
+      },
+
+      {
+        name: "Blender",
+        subtitle: "3D & Animation",
+        icon: "icons/blender.png",
+        link: "https://www.blender.org/"
+      },
+
+
+      /* -------------------------------------------------------
+         RENDERING & ARCHITECTURAL VISUALIZATION
+      ------------------------------------------------------- */
+
+      {
+        name: "Lumion",
+        subtitle: "Architectural Visualization",
+        icon: "icons/lumion.png",
+        link: "https://lumion.com/"
+      },
+
+      {
+        name: "Enscape",
+        subtitle: "Real-Time Rendering",
+        icon: "icons/enscape.png",
+        link: "https://enscape3d.com/"
+      },
+
+      {
+        name: "D5 Render",
+        subtitle: "Real-Time Ray Tracing",
+        icon: "icons/d5render.png",
+        link: "https://www.d5render.com/"
+      },
+
+      {
+        name: "V-Ray",
+        subtitle: "Photorealistic Rendering",
+        icon: "icons/vray.png",
+        link: "https://www.chaos.com/vray"
+      },
+
+      {
+        name: "Corona Renderer",
+        subtitle: "Photorealistic Rendering",
+        icon: "icons/corona.png",
+        link: "https://corona-renderer.com/"
+      },
+
+
+      /* -------------------------------------------------------
+         ADOBE CREATIVE CLOUD
+      ------------------------------------------------------- */
+
+      {
+        name: "Photoshop",
+        subtitle: "Graphic Design",
+        icon: "icons/photoshop.png",
+        link: "https://www.adobe.com/products/photoshop.html"
+      },
+
+      {
+        name: "Illustrator",
+        subtitle: "Vector Graphics",
+        icon: "icons/illustrator.png",
+        link: "https://www.adobe.com/products/illustrator.html"
+      },
+
+      {
+        name: "InDesign",
+        subtitle: "Layout & Publishing",
+        icon: "icons/indesign.png",
+        link: "https://www.adobe.com/products/indesign.html"
+      },
+
+      {
+        name: "After Effects",
+        subtitle: "Motion Graphics",
+        icon: "icons/aftereffects.png",
+        link: "https://www.adobe.com/products/aftereffects.html"
+      },
+
+      {
+        name: "Adobe Animate",
+        subtitle: "2D Animation & Vector",
+        icon: "icons/animate.png",
+        link: "https://www.adobe.com/products/animate.html"
+      },
+
+
+      /* -------------------------------------------------------
+         CSI STRUCTURAL ENGINEERING
+      ------------------------------------------------------- */
+
+      {
+        name: "ETABS",
+        subtitle: "Structural Analysis & Design",
+        icon: "icons/etabs.png",
+        link: "https://www.csiamerica.com/products/etabs"
+      },
+
+      {
+        name: "SAFE",
+        subtitle: "Slab & Foundation Design",
+        icon: "icons/safe.png",
+        link: "https://www.csiamerica.com/products/safe"
+      },
+
+      {
+        name: "SAP2000",
+        subtitle: "Structural Analysis",
+        icon: "icons/sap2000.png",
+        link: "https://www.csiamerica.com/products/sap2000"
+      }
+
+    ];
+
+
+
+    /* =========================================================
+       DOM
+    ========================================================= */
+
+    const overlay =
+      document.getElementById(
+        "softwareOverlay"
+      );
+
+
+    const modal =
+      document.querySelector(
+        ".software-modal"
+      );
+
+
+    const grid =
+      document.getElementById(
+        "softwareGrid"
+      );
+
+
+    const closeButton =
+      document.getElementById(
+        "softwareClose"
+      );
+
+
+
+    /* =========================================================
+       RENDER SOFTWARE
+    ========================================================= */
+
+    function renderPrograms() {
+
+      grid.innerHTML = "";
+
+
+      programs.forEach(
+        (program) => {
+
+          const card =
+            document.createElement("a");
+
+
+          card.className =
+            "software-card";
+
+
+          card.href =
+            program.link;
+
+
+          card.target =
+            "_blank";
+
+
+          card.rel =
+            "noopener noreferrer";
+
+
+          card.innerHTML = `
+
+            <div class="software-icon">
+
+              <img
+                src="${program.icon}"
+                alt="${program.name}"
+                loading="lazy"
+              >
+
+            </div>
+
+
+            <div class="software-name">
+              ${program.name}
+            </div>
+
+
+            <div class="software-subtitle">
+              ${program.subtitle}
+            </div>
+
+          `;
+
+
+          grid.appendChild(card);
+
+        }
+      );
+
+    }
+
+
+
+    /* =========================================================
+       OPEN
+    ========================================================= */
+
+    function openSoftwarePopup() {
+
+      overlay.classList.add(
+        "active"
+      );
+
+
+      overlay.setAttribute(
+        "aria-hidden",
+        "false"
+      );
+
+
+      document.body.style.overflow =
+        "hidden";
+
+
+      setTimeout(
+        () => {
+          closeButton.focus();
+        },
+        100
+      );
+
+    }
+
+
+
+    /* =========================================================
+       CLOSE
+    ========================================================= */
+
+    function closeSoftwarePopup() {
+
+      overlay.classList.remove(
+        "active"
+      );
+
+
+      overlay.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+
+      document.body.style.overflow =
+        "";
+
+    }
+
+
+
+    /* =========================================================
+       CLOSE BUTTON
+    ========================================================= */
+
+    closeButton.addEventListener(
+      "click",
+      closeSoftwarePopup
+    );
+
+
+
+    /* =========================================================
+       CLICK OUTSIDE
+    ========================================================= */
+
+    overlay.addEventListener(
+      "click",
+      (event) => {
+
+        if (
+          event.target === overlay
+        ) {
+
+          closeSoftwarePopup();
+
+        }
+
+      }
+    );
+
+
+
+    /* =========================================================
+       ESCAPE
+    ========================================================= */
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+
+        if (
+          event.key === "Escape" &&
+          overlay.classList.contains("active")
+        ) {
+
+          closeSoftwarePopup();
+
+        }
+
+      }
+    );
+
+
+
+    /* =========================================================
+       INITIALIZE
+    ========================================================= */
+
+    renderPrograms();
+
+
+
+    /* =========================================================
+       SHOW AFTER PAGE LOAD
+       ---------------------------------------------------------
+       Change 1200 to control the delay.
+
+       500  = 0.5 second
+       1000 = 1 second
+       2000 = 2 seconds
+       ========================================================= */
+
+    window.addEventListener(
+      "load",
+      () => {
+
+        setTimeout(
+          openSoftwarePopup,
+          1200
+        );
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
